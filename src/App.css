@@ -1,0 +1,391 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: white;
+}
+
+.header {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111111;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span,
+footer span {
+  color: #ff6b00;
+}
+
+nav {
+  display: flex;
+  gap: 35px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ff6b00;
+}
+
+.header-button,
+.main-button {
+  background: #ff6b00;
+  color: #101010;
+  padding: 15px 24px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+transition: background-color 0.3s ease;
+}
+
+.header-button:hover,
+.main-button:hover {
+  background: #e65f00;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(90deg, #101010 15%, #101010dd 55%, #10101055),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.subtitle {
+  color: #ff6b00;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 75px);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.description {
+  color: #cccccc;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.cars {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.cars h2 {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.cars p:last-child {
+  color: #aaaaaa;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #080808;
+  color: #aaaaaa;
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding: 15px 5%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  .header-button {
+    display: none;
+  }
+
+  .hero {
+    padding: 60px 7%;
+  }
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 45px auto 0;
+}
+
+.car-card {
+  background: #1c1c1c;
+  border: 1px solid #333333;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-8px);
+}
+
+.car-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.car-info {
+  padding: 22px;
+}
+
+.car-info h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.car-info p {
+  color: #cccccc;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.car-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.car-bottom strong {
+  color: #ff8c42;
+  font-size: 17px;
+}
+
+.car-bottom a {
+  background: #ff6b00;
+  color: #101010;
+  padding: 10px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.car-bottom a:hover {
+  background: #ff8c42;
+}
+
+@media (max-width: 900px) {
+  .cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-card,
+  .car-bottom a {
+    transition: none;
+  }
+
+  .car-card:hover {
+    transform: none;
+  }
+}
+.car-filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px auto;
+  flex-wrap: wrap;
+}
+
+.car-filters input,
+.car-filters select {
+  padding: 13px 18px;
+  background: #1c1c1c;
+  color: #ffffff;
+  border: 1px solid #555555;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.car-filters input {
+  width: 280px;
+}
+
+.car-filters input::placeholder {
+  color: #cccccc;
+}
+
+.booking {
+  padding: 75px 20px;
+  text-align: center;
+  background: #151515;
+}
+
+.booking h2 {
+  font-size: 35px;
+  margin-bottom: 35px;
+}
+
+.booking form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.booking input,
+.booking select {
+  padding: 16px;
+  background: #222222;
+  color: #ffffff;
+  border: 1px solid #555555;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.booking input::placeholder {
+  color: #cccccc;
+}
+
+.booking button {
+  padding: 16px;
+  background: #ff6b00;
+  color: #101010;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.booking button:hover {
+  background: #ff8c42;
+}
+
+.booking-message {
+  color: #ff8c42;
+  font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking button {
+    transition: none;
+  }
+}
+.car-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.favorite-button {
+  background: transparent;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.favorite-button:hover {
+  transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-button {
+    transition: none;
+  }
+
+  .favorite-button:hover {
+    transform: none;
+  }
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.favorites-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.favorites-link:hover {
+  color: #ff8c42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorites-link {
+    transition: none;
+  }
+}
+.favorites-filter {
+  padding: 13px 18px;
+  background: #ff6b00;
+  color: #101010;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.favorites-filter:hover {
+  background: #ff8c42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorites-filter {
+    transition: none;
+  }
+}

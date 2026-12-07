@@ -5,13 +5,22 @@ function BookingForm({ cars }) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [car, setCar] = useState('')
-  const [date, setDate] = useState('')
+  const [startDate, setStartDate] = useState('')
+  const [endDate, setEndDate] = useState('')
   const [message, setMessage] = useState('')
+
+  const today = new Date().toLocaleDateString('en-CA')
 
   function handleSubmit(e) {
     e.preventDefault()
 
-    if (!name.trim() || !phone.trim() || !car || !date) {
+    if (
+      !name.trim() ||
+      !phone.trim() ||
+      !car ||
+      !startDate ||
+      !endDate
+    ) {
       setMessage('Заполните все поля!')
       return
     }
@@ -21,8 +30,13 @@ function BookingForm({ cars }) {
       return
     }
 
-    if (date < new Date().toISOString().split('T')[0]) {
-      setMessage('Дата аренды не может быть в прошлом!')
+    if (startDate < today) {
+      setMessage('Дата начала аренды не может быть в прошлом!')
+      return
+    }
+
+    if (endDate < startDate) {
+      setMessage('Дата окончания не может быть раньше начала аренды!')
       return
     }
 
@@ -31,7 +45,8 @@ function BookingForm({ cars }) {
     setName('')
     setPhone('')
     setCar('')
-    setDate('')
+    setStartDate('')
+    setEndDate('')
   }
 
   return (
@@ -63,16 +78,27 @@ function BookingForm({ cars }) {
           ))}
         </select>
 
+        <label>Дата начала аренды</label>
         <input
           type="date"
-          value={date}
-          min={new Date().toISOString().split('T')[0]}
-          onChange={(e) => setDate(e.target.value)}
+          min={today}
+          value={startDate}
+          onChange={(e) => setStartDate(e.target.value)}
+        />
+
+        <label>Дата окончания аренды</label>
+        <input
+          type="date"
+          min={startDate || today}
+          value={endDate}
+          onChange={(e) => setEndDate(e.target.value)}
         />
 
         <button type="submit">Подтвердить бронирование</button>
 
-        {message && <p className="booking-message">{message}</p>}
+        {message && (
+          <p className="booking-message">{message}</p>
+        )}
       </form>
     </section>
   )

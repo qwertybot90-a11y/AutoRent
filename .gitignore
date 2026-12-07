@@ -1,13 +1,13 @@
 
-# Зависимости
+# Dependencies
 node_modules/
 
-# Переменные окружения и секреты
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# Сборка проекта
+# Build files
 dist/
 build/
 
@@ -21,9 +21,9 @@ __pycache__/
 .vscode/
 .idea/
 
-# Системные файлы
+# System files
 .DS_Store
 Thumbs.db
 
-# Логи
+# Logs
 npm-debug.log*
